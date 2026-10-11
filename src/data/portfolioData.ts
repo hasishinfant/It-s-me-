@@ -66,7 +66,8 @@ export const PERSONAL_DATA = {
     email: "hasishinfant@gmail.com",
     resumeUrl: "/resume/hasish-infant-resume.png",
     twitter: "https://twitter.com/hasishinfant",
-    calendly: "https://topmate.io/hasish_infant"
+    calendly: "https://topmate.io/hasish_infant",
+    avatarUrl: "/images/hasish-avatar.png"
   }
 };
 

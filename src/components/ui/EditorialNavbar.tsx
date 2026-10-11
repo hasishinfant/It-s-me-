@@ -38,9 +38,16 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
         {/* Name Logo Box */}
         <button
           onClick={() => scrollTo('hero')}
-          className="group flex items-center gap-2 px-3 py-1 bg-black text-white border-2 border-black shadow-[2px_2px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer text-left"
+          className="group flex items-center gap-2.5 px-2.5 py-1 bg-black text-white border-2 border-black shadow-[2px_2px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer text-left"
         >
-          <span className="w-2 h-2 bg-[#FAFF00] animate-pulse" />
+          <div className="relative w-6 h-6 shrink-0">
+            <img
+              src="/images/hasish-avatar.png"
+              alt="Hasish Infant"
+              className="w-6 h-6 rounded-full object-cover border border-[#FAFF00]"
+            />
+            <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-[#FAFF00] rounded-full border border-black animate-pulse" />
+          </div>
           <span className="font-grotesk font-black text-sm tracking-wider uppercase">
             {PERSONAL_DATA.name.toUpperCase()}
           </span>

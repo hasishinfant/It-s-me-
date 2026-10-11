@@ -26,8 +26,15 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onScrollToTop }) =
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         {/* Left Branding */}
         <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 bg-[#FAFF00] border border-black animate-pulse" />
+          <div className="flex items-center gap-2.5">
+            <div className="relative w-7 h-7 shrink-0">
+              <img
+                src="/images/hasish-avatar.png"
+                alt="Hasish Infant"
+                className="w-7 h-7 rounded-full object-cover border border-[#FAFF00]"
+              />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-[#FAFF00] rounded-full border border-black animate-pulse" />
+            </div>
             <span className="font-grotesk font-black text-lg tracking-wider uppercase text-white">
               {PERSONAL_DATA.name.toUpperCase()}
             </span>
