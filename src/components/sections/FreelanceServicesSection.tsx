@@ -4,21 +4,26 @@ import { ArrowUpRight, Send } from 'lucide-react';
 import { FREELANCE_SERVICES, FREELANCE_PROCESS } from '../../data/portfolioData';
 
 interface FreelanceServicesSectionProps {
-  onStartProjectClick?: () => void;
+  onStartProjectClick?: (serviceTitle?: string) => void;
 }
 
-export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> = ({ onStartProjectClick }) => {
-  const scrollToContact = () => {
+export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> = ({
+  onStartProjectClick,
+}) => {
+  const scrollToContact = (serviceTitle?: string) => {
     if (onStartProjectClick) {
-      onStartProjectClick();
+      onStartProjectClick(serviceTitle);
     } else {
       const el = document.getElementById('contact');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <section id="services" className="w-full px-4 sm:px-8 py-24 bg-[#F4F4F0] border-b-2 border-black">
+    <section
+      id="services"
+      className="scroll-mt-24 w-full px-4 sm:px-8 py-24 bg-[#F4F4F0] border-b-2 border-black"
+    >
       <div className="max-w-6xl mx-auto space-y-20">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-black">
@@ -32,7 +37,8 @@ export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> =
           </div>
 
           <button
-            onClick={scrollToContact}
+            type="button"
+            onClick={() => scrollToContact()}
             className="comic-btn-yellow px-5 py-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0"
           >
             <span>START A PROJECT</span>
@@ -70,7 +76,10 @@ export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> =
 
                 <div className="space-y-1.5 pt-4 border-t border-neutral-200">
                   {service.deliverables.map((del, dIdx) => (
-                    <div key={dIdx} className="flex items-center gap-2 text-xs font-mono font-bold text-neutral-800">
+                    <div
+                      key={dIdx}
+                      className="flex items-center gap-2 text-xs font-mono font-bold text-neutral-800"
+                    >
                       <span className="w-1.5 h-1.5 bg-[#FF0000]" />
                       <span>{del}</span>
                     </div>
@@ -80,7 +89,8 @@ export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> =
 
               <div className="mt-6 pt-4 border-t-2 border-black flex items-center justify-end font-mono text-xs font-bold">
                 <button
-                  onClick={scrollToContact}
+                  type="button"
+                  onClick={() => scrollToContact(service.title)}
                   className="text-black hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   DISCUSS <ArrowUpRight className="w-3 h-3" />
@@ -140,7 +150,8 @@ export const FreelanceServicesSection: React.FC<FreelanceServicesSectionProps> =
           </div>
 
           <button
-            onClick={scrollToContact}
+            type="button"
+            onClick={() => scrollToContact()}
             className="comic-btn-black px-6 py-3.5 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0"
           >
             <span>GET IN TOUCH</span>

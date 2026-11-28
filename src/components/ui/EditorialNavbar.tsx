@@ -4,9 +4,13 @@ import { PERSONAL_DATA } from '../../data/portfolioData';
 
 interface EditorialNavbarProps {
   onContactClick?: () => void;
+  onNavigate?: (id: string) => void;
 }
 
-export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick }) => {
+export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({
+  onContactClick,
+  onNavigate,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -14,15 +18,28 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(id);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -37,7 +54,9 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
       >
         {/* Name Logo Box */}
         <button
+          type="button"
           onClick={() => scrollTo('hero')}
+          aria-label="Scroll to top"
           className="group flex items-center gap-2.5 px-2.5 py-1 bg-black text-white border-2 border-black shadow-[2px_2px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer text-left"
         >
           <div className="relative w-6 h-6 shrink-0">
@@ -54,26 +73,33 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
         </button>
 
         {/* Center Nav Links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-mono font-bold uppercase tracking-wider text-black">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 text-xs font-mono font-bold uppercase tracking-wider text-black"
+        >
           <button
+            type="button"
             onClick={() => scrollTo('work')}
             className="hover:bg-[#FAFF00] px-2 py-1 border border-transparent hover:border-black transition-all cursor-pointer"
           >
             WORK
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('services')}
             className="hover:bg-[#FAFF00] px-2 py-1 border border-transparent hover:border-black transition-all cursor-pointer"
           >
             SERVICES
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('stack')}
             className="hover:bg-[#FAFF00] px-2 py-1 border border-transparent hover:border-black transition-all cursor-pointer"
           >
             SKILLS
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('about')}
             className="hover:bg-[#FAFF00] px-2 py-1 border border-transparent hover:border-black transition-all cursor-pointer"
           >
@@ -103,7 +129,9 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
           </a>
 
           <button
+            type="button"
             onClick={() => {
+              setMobileMenuOpen(false);
               if (onContactClick) onContactClick();
               else scrollTo('contact');
             }}
@@ -115,9 +143,11 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
 
           {/* Mobile hamburger button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="md:hidden p-1.5 bg-white border-2 border-black text-black shadow-[2px_2px_0px_#000] cursor-pointer"
             aria-label="Toggle Navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -126,38 +156,66 @@ export const EditorialNavbar: React.FC<EditorialNavbarProps> = ({ onContactClick
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden mt-2 p-4 bg-white border-2 border-black shadow-[6px_6px_0px_#000] flex flex-col gap-3 font-mono text-xs font-bold uppercase">
+        <nav
+          aria-label="Mobile navigation"
+          className="pointer-events-auto md:hidden mt-2 p-4 bg-white border-2 border-black shadow-[6px_6px_0px_#000] flex flex-col gap-3 font-mono text-xs font-bold uppercase"
+        >
           <button
+            type="button"
             onClick={() => scrollTo('work')}
-            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black"
+            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
           >
             01. WORK
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('services')}
-            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black"
+            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
           >
             02. SERVICES
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('stack')}
-            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black"
+            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
           >
             03. SKILLS
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('about')}
-            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black"
+            className="text-left py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
           >
             04. ABOUT
           </button>
+          <a
+            href={PERSONAL_DATA.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
+          >
+            <span>05. GITHUB</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href={PERSONAL_DATA.socials.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-2 px-3 hover:bg-[#FAFF00] border border-black cursor-pointer"
+          >
+            <span>06. RESUME</span>
+            <FileText className="w-3.5 h-3.5" />
+          </a>
           <button
+            type="button"
             onClick={() => scrollTo('contact')}
-            className="text-left py-2 px-3 bg-[#FAFF00] text-black border-2 border-black shadow-[3px_3px_0px_#000]"
+            className="text-left py-2 px-3 bg-[#FAFF00] text-black border-2 border-black shadow-[3px_3px_0px_#000] cursor-pointer"
           >
             LET'S TALK →
           </button>
-        </div>
+        </nav>
       )}
     </header>
   );

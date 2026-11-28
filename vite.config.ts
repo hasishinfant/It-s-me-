@@ -1,10 +1,22 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { handleChatRequest } from './server/chatHandler.ts'
+
+function fantaServerPlugin(): Plugin {
+  return {
+    name: 'fanta-api-server',
+    configureServer(server) {
+      server.middlewares.use('/api/chat', (req, res) => {
+        handleChatRequest(req, res);
+      });
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  base: './',
+  plugins: [react(), fantaServerPlugin()],
+  base: '/',
   build: {
     rollupOptions: {
       output: {

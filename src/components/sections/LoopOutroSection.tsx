@@ -122,15 +122,15 @@ export const LoopOutroSection: React.FC<LoopOutroSectionProps> = ({ onLoopToTop 
             <a
               href="https://github.com/hasishinfant"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-black transition-colors"
             >
               GITHUB
             </a>
             <a
-              href="https://linkedin.com/in/hasishinfant"
+              href="https://www.linkedin.com/in/hasish-infant"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-black transition-colors"
             >
               LINKEDIN
@@ -138,13 +138,13 @@ export const LoopOutroSection: React.FC<LoopOutroSectionProps> = ({ onLoopToTop 
             <a
               href="https://twitter.com/hasishinfant"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-black transition-colors"
             >
               TWITTER
             </a>
             <a
-              href="mailto:hasishinfant@gmail.com"
+              href="mailto:hasbtech28edu@gmail.com"
               className="hover:text-black transition-colors"
             >
               EMAIL

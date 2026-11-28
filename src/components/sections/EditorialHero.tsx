@@ -36,7 +36,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({ onExploreClick, on
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] flex flex-col justify-between items-center px-4 sm:px-8 pt-4 pb-12 overflow-hidden bg-[#F4F4F0]"
+      className="scroll-mt-24 relative min-h-[90vh] flex flex-col justify-between items-center px-4 sm:px-8 pt-4 pb-12 overflow-hidden bg-[#F4F4F0]"
     >
       {/* ── TOP CLEAN BAR ── */}
       <div className="w-full max-w-6xl mx-auto flex items-center justify-between py-3 px-4 bg-white border-2 border-black shadow-[3px_3px_0px_#000] text-xs font-mono font-bold">
@@ -51,6 +51,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({ onExploreClick, on
         </div>
 
         <button
+          type="button"
           onClick={() => {
             if (onTalkClick) onTalkClick();
             else scrollTo('contact');
@@ -94,6 +95,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({ onExploreClick, on
             className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4 font-mono font-bold text-xs sm:text-sm uppercase tracking-wider"
           >
             <button
+              type="button"
               onClick={() => {
                 if (onExploreClick) onExploreClick();
                 else scrollTo('work');
@@ -105,6 +107,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({ onExploreClick, on
             </button>
 
             <button
+              type="button"
               onClick={() => {
                 if (onTalkClick) onTalkClick();
                 else scrollTo('contact');
@@ -155,7 +158,11 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({ onExploreClick, on
       {/* ── CLEAN BOTTOM SCROLL HINT ── */}
       <div className="w-full max-w-6xl mx-auto flex items-center justify-center mt-8">
         <button
-          onClick={() => scrollTo('work')}
+          type="button"
+          onClick={() => {
+            if (onExploreClick) onExploreClick();
+            else scrollTo('work');
+          }}
           className="font-mono text-xs font-bold text-neutral-600 hover:text-black flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
         >
           <span>SCROLL TO EXPLORE</span>

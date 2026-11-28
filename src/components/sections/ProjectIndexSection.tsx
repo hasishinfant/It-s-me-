@@ -5,7 +5,7 @@ import { PROJECT_INDEX_DATA } from '../../data/portfolioData';
 
 export const ProjectIndexSection: React.FC = () => {
   return (
-    <section id="index" className="w-full px-4 sm:px-8 py-20 bg-[#F4F4F0] border-b-2 border-black">
+    <section id="index" className="scroll-mt-24 w-full px-4 sm:px-8 py-20 bg-[#F4F4F0] border-b-2 border-black">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

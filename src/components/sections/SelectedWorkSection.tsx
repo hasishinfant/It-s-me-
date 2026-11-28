@@ -6,7 +6,7 @@ import { PROJECTS } from '../../data/portfolioData';
 
 export const SelectedWorkSection: React.FC = () => {
   return (
-    <section id="work" className="w-full px-4 sm:px-8 py-24 bg-[#F4F4F0] border-b-2 border-black">
+    <section id="work" className="scroll-mt-24 w-full px-4 sm:px-8 py-24 bg-[#F4F4F0] border-b-2 border-black">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-black">

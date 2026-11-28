@@ -9,43 +9,67 @@ export interface CursorPreviewData {
 }
 
 export const PlayfulCursor: React.FC = () => {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [trailingPos, setTrailingPos] = useState({ x: -100, y: -100 });
   const [hovered, setHovered] = useState(false);
   const [cursorText, setCursorText] = useState<string | null>(null);
   const [previewData, setPreviewData] = useState<CursorPreviewData | null>(null);
   const [visible, setVisible] = useState(false);
 
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const ringRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
   const requestRef = useRef<number | null>(null);
   const targetPos = useRef({ x: -100, y: -100 });
+  const hoveredRef = useRef(false);
+  const cursorTextRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setVisible(true);
-      targetPos.current = { x: e.clientX, y: e.clientY };
-      setPos({ x: e.clientX, y: e.clientY });
+    hoveredRef.current = hovered;
+  }, [hovered]);
 
-      // Check if hovering interactive element
+  useEffect(() => {
+    cursorTextRef.current = cursorText;
+  }, [cursorText]);
+
+  useEffect(() => {
+    // Disable custom cursor on touch / coarse-pointer devices
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setVisible((prev) => (prev ? prev : true));
+      targetPos.current = { x: e.clientX, y: e.clientY };
+
+      if (dotRef.current) {
+        const scale = hoveredRef.current ? 0.4 : 1;
+        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) scale(${scale})`;
+      }
+
       const target = e.target as HTMLElement | null;
       if (target) {
-        const interactive = target.closest('button, a, input, select, textarea, [data-interactive]');
-        setHovered(!!interactive);
+        const isInteractive = Boolean(
+          target.closest('button, a, input, select, textarea, [data-interactive]')
+        );
+        setHovered((prev) => (prev === isInteractive ? prev : isInteractive));
 
-        const customCursorText = target.closest('[data-cursor-text]')?.getAttribute('data-cursor-text');
-        setCursorText(customCursorText || null);
+        const nextCursorText =
+          target.closest('[data-cursor-text]')?.getAttribute('data-cursor-text') || null;
+        setCursorText((prev) => (prev === nextCursorText ? prev : nextCursorText));
 
-        // Check for floating 3D window preview
         const previewEl = target.closest('[data-preview-title]');
         if (previewEl) {
-          setPreviewData({
-            title: previewEl.getAttribute('data-preview-title') || '',
-            category: previewEl.getAttribute('data-preview-category') || '',
-            year: previewEl.getAttribute('data-preview-year') || '',
-            image: previewEl.getAttribute('data-preview-image') || '',
-            metrics: previewEl.getAttribute('data-preview-metrics') || '',
-          });
+          const title = previewEl.getAttribute('data-preview-title') || '';
+          const category = previewEl.getAttribute('data-preview-category') || '';
+          const year = previewEl.getAttribute('data-preview-year') || '';
+          const image = previewEl.getAttribute('data-preview-image') || '';
+          const metrics = previewEl.getAttribute('data-preview-metrics') || '';
+          setPreviewData((prev) =>
+            prev && prev.title === title
+              ? prev
+              : { title, category, year, image, metrics }
+          );
         } else {
-          setPreviewData(null);
+          setPreviewData((prev) => (prev === null ? prev : null));
         }
       }
     };
@@ -57,14 +81,21 @@ export const PlayfulCursor: React.FC = () => {
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
-    // Smooth trailing animation loop
     let currentX = -100;
     let currentY = -100;
 
     const animate = () => {
       currentX += (targetPos.current.x - currentX) * 0.2;
       currentY += (targetPos.current.y - currentY) * 0.2;
-      setTrailingPos({ x: currentX, y: currentY });
+
+      if (ringRef.current) {
+        const scale = cursorTextRef.current ? 1.6 : 1;
+        ringRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(${scale})`;
+      }
+      if (previewRef.current) {
+        previewRef.current.style.transform = `translate3d(${currentX + 28}px, ${currentY - 120}px, 0) rotate(2deg)`;
+      }
+
       requestRef.current = requestAnimationFrame(animate);
     };
 
@@ -84,24 +115,18 @@ export const PlayfulCursor: React.FC = () => {
     <div className="hidden lg:block pointer-events-none fixed inset-0 z-[999] overflow-hidden">
       {/* Precision Core Dot */}
       <div
-        className="fixed w-2 h-2 -ml-1 -mt-1 rounded-full bg-neutral-900 transition-transform duration-75 ease-out shadow-sm"
-        style={{
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${hovered ? 0.4 : 1})`,
-        }}
+        ref={dotRef}
+        className="fixed w-2 h-2 -ml-1 -mt-1 rounded-full bg-neutral-900 transition-transform duration-75 ease-out shadow-sm will-change-transform"
       />
 
       {/* Trailing Ring with Magnetic Feel */}
       <div
-        className={`fixed rounded-full border border-neutral-900/40 transition-all duration-200 ease-out flex items-center justify-center ${
+        ref={ringRef}
+        className={`fixed rounded-full border border-neutral-900/40 transition-[width,height,margin,background-color,border-color] duration-200 ease-out flex items-center justify-center will-change-transform ${
           hovered
             ? 'w-10 h-10 -ml-5 -mt-5 bg-neutral-900/10 backdrop-blur-[2px] border-neutral-900/60'
             : 'w-7 h-7 -ml-3.5 -mt-3.5 bg-transparent'
         }`}
-        style={{
-          transform: `translate3d(${trailingPos.x}px, ${trailingPos.y}px, 0) scale(${
-            cursorText ? 1.6 : 1
-          })`,
-        }}
       >
         {cursorText && (
           <span className="text-[9px] font-mono font-medium tracking-tight uppercase text-neutral-900">
@@ -110,13 +135,11 @@ export const PlayfulCursor: React.FC = () => {
         )}
       </div>
 
-      {/* Floating 3D Preview Window Card (Frames 12–13) */}
+      {/* Floating Preview Window Card */}
       {previewData && (
         <div
+          ref={previewRef}
           className="fixed pointer-events-none transition-transform duration-150 ease-out z-[1000]"
-          style={{
-            transform: `translate3d(${trailingPos.x + 28}px, ${trailingPos.y - 120}px, 0) rotate(2deg)`,
-          }}
         >
           <div className="w-64 p-3 rounded-2xl bg-white/95 backdrop-blur-xl border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.18)] preserve-3d">
             <div className="h-32 w-full rounded-xl overflow-hidden bg-neutral-950 relative flex items-center justify-center">

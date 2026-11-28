@@ -78,6 +78,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 };
 
+// oxlint-disable-next-line react/only-export-components
 export const usePortfolio = () => {
   const context = useContext(PortfolioContext);
   if (!context) {

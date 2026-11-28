@@ -63,12 +63,27 @@ export const PERSONAL_DATA = {
     linkedin: "https://www.linkedin.com/in/hasish-infant",
     topmate: "https://topmate.io/hasish_infant",
     website: "https://hasishinfant.dev",
-    email: "hasishinfant@gmail.com",
+    email: "hasbtech28edu@gmail.com",
+    phone: "+91 63824 68278",
+    phoneHref: "tel:+916382468278",
     resumeUrl: "/resume/hasish-infant-resume.png",
     twitter: "https://twitter.com/hasishinfant",
     calendly: "https://topmate.io/hasish_infant",
     avatarUrl: "/images/hasish-avatar.png"
   }
+};
+
+export const CONTACT_FORM_CONFIG = {
+  // Paste your Google Form public URL (e.g. "https://docs.google.com/forms/d/e/<FORM_ID>/viewform")
+  // and optionally the formResponse URL + field entry IDs for direct background submission.
+  googleFormUrl: "",
+  googleFormResponseUrl: "",
+  entryIds: {
+    name: "",
+    email: "",
+    service: "",
+    message: "",
+  },
 };
 
 export const RECRUITER_SNAPSHOT = [
@@ -100,15 +115,15 @@ export const CURRENT_EXPLORATIONS = [
     badge: "FOUNDER MINDSET"
   },
   {
-    id: "3d-web",
-    title: "3D WEB",
-    description: "Interactive WebGL, React Three Fiber, hardware-accelerated shaders, and tactile spatial interfaces.",
-    badge: "INTERACTIVE"
+    id: "cloud-systems",
+    title: "CLOUD & REALTIME",
+    description: "Serverless AWS architectures, Mediasoup WebRTC SFU streaming, and fault-tolerant APIs.",
+    badge: "SCALABLE"
   },
   {
     id: "automation",
     title: "AUTOMATION",
-    description: "Distributed scrapers, queue workers, IoT telemetry pipelines, and native macOS process bridges.",
+    description: "Distributed scrapers, queue workers, IoT telemetry pipelines, and intelligent workflow triggers.",
     badge: "HIGH LEVERAGE"
   }
 ];

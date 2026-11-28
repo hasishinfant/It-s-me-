@@ -6,7 +6,7 @@ import { PROOF_METRICS } from '../../data/portfolioData';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="w-full px-4 sm:px-8 py-20 bg-[#F4F4F0] border-b-2 border-black">
+    <section id="about" className="scroll-mt-24 w-full px-4 sm:px-8 py-20 bg-[#F4F4F0] border-b-2 border-black">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2 border-black">

@@ -296,7 +296,7 @@ export const VideoResumeSection: React.FC = () => {
                   <div>
                     <h1 className="font-brutalist font-bold text-4xl text-white uppercase">HASISH INFANT</h1>
                     <p className="text-amber-400 font-bold mt-1">AI Engineer & Full Stack Architect | Bangalore, India</p>
-                    <p className="text-white/30 mt-1">hasishinfant@gmail.com | github.com/hasishinfant</p>
+                    <p className="text-white/30 mt-1">hasbtech28edu@gmail.com | github.com/hasishinfant</p>
                   </div>
                 </div>
 
