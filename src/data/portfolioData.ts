@@ -155,13 +155,13 @@ export const PROJECTS: Project[] = [
     id: "rakshatantra",
     name: "RAKSHATANTRA AI",
     tagline: "WORKFORCE SAFETY INTELLIGENCE",
-    description: "Workplace safety monitoring using IoT signals, computer vision and AI. Bronze Medal winner at Code Veda Hackathon.",
+    description: "Workplace safety monitoring using IoT signals, computer vision and AI, built for Code Veda Hackathon.",
     longDescription: "Engineered during the Code Veda Hackathon to safeguard industrial laborers. Combines edge IoT sensory data with computer vision models on Microsoft Azure to detect safety violations and hazard exposure in real time.",
     category: "SAFETY & VISION AI",
     techStack: ["IoT", "Computer Vision", "AI", "Microsoft Azure", "Python"],
-    metrics: ["Bronze Medal Winner", "Code Veda Hackathon", "Real-Time Hazard Alerting"],
+    metrics: ["Hackathon Winner", "Code Veda Hackathon", "Real-Time Hazard Alerting"],
     githubUrl: "https://github.com/hasishinfant/Rakshatantra-AI.git",
-    badge: "BRONZE MEDAL // CODE VEDA",
+    badge: "HACKATHON WINNER // CODE VEDA",
     role: "AI & IOT ARCHITECT",
     year: "2026",
     accentColor: "#FF0000",
@@ -244,9 +244,8 @@ export const PROJECT_INDEX_DATA = [
 
 export const PROOF_METRICS = [
   { value: "50+", label: "DSA PROBLEMS SOLVED", detail: "Active problem solver & algorithm practice" },
-  { value: "4x", label: "GRAND FINALIST", detail: "Proven hackathon competitor under sprint pressure" },
+  { value: "5x", label: "GRAND FINALIST", detail: "Proven hackathon competitor under sprint pressure" },
   { value: "1x", label: "HACKATHON WINNER", detail: "Shipped winning prototypes end-to-end" },
-  { value: "BRONZE", label: "CODE VEDA HACKATHON", detail: "National workforce safety innovation award" },
   { value: "TOP 52", label: "TBO VOYAGEHACK 3.0", detail: "Selected among thousands of national teams" }
 ];
 
@@ -417,8 +416,8 @@ export const TIMELINE: TimelineMilestone[] = [
     year: "2026",
     title: "Hackathon Wins & Production Scaled",
     category: "MILESTONE",
-    description: "Won Bronze Medal at Code Veda, Top 52 at TBO VoyageHack 3.0, and launched OpportunX on AWS.",
-    achievements: ["Code Veda Bronze Medal", "TBO VoyageHack 3.0 Top 52", "OpportunX AWS CloudFront Launch"],
+    description: "5x Hackathon Grand Finalist, 1x Hackathon Winner, Top 52 at TBO VoyageHack 3.0, and launched OpportunX on AWS.",
+    achievements: ["5x Hackathon Grand Finalist", "1x Hackathon Winner", "TBO VoyageHack 3.0 Top 52", "OpportunX AWS CloudFront Launch"],
     role: "Full-Stack Engineer",
     organization: "Independent Builder",
     islandTheme: "cyber"

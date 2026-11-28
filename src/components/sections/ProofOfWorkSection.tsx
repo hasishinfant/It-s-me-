@@ -1,13 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, Trophy, Code2, Zap, Flame } from 'lucide-react';
+import { Trophy, Code2, Zap, Flame } from 'lucide-react';
 import { PROOF_METRICS } from '../../data/portfolioData';
 
 const METRIC_ICONS: Record<string, React.ReactNode> = {
   '50+': <Code2 className="w-5 h-5 text-black" />,
-  '4x': <Flame className="w-5 h-5 text-black" />,
+  '5x': <Flame className="w-5 h-5 text-black" />,
   '1x': <Trophy className="w-5 h-5 text-black" />,
-  'BRONZE': <Award className="w-5 h-5 text-black" />,
   'TOP 52': <Zap className="w-5 h-5 text-black" />
 };
 

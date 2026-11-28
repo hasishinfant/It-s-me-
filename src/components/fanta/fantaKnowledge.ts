@@ -28,7 +28,7 @@ export const FANTA_QUICK_TOPICS = [
 export const FULL_TOUR_STEPS: FantaTourStep[] = [
   {
     section: 'about',
-    line: 'Hasish Infant is a B.Tech Computer Science student at Alliance University in Bengaluru, a Full-Stack Developer, AI Builder, and Freelancer. He won Bronze at Code Veda, placed Top 52 nationally at TBO VoyageHack 3.0, leads the SIG Web App group, and founded Tech Ferrs.',
+    line: 'Hasish Infant is a B.Tech Computer Science student at Alliance University in Bengaluru, a Full-Stack Developer, AI Builder, and Freelancer. He is a five-time hackathon grand finalist, a one-time hackathon winner, Top 52 nationally at TBO VoyageHack 3.0, leads the SIG Web App group, and founded Tech Ferrs.',
   },
   {
     section: 'work',
@@ -152,7 +152,7 @@ export function getFantaPortfolioResponse(rawQuery: string): FantaPortfolioReply
   if (q.includes('rakshatantra')) {
     return {
       reply:
-        'Rakshatantra AI is a real-time workplace safety system built with IoT telemetry and computer vision on Microsoft Azure. It won the Bronze Medal at the Code Veda Hackathon.',
+        'Rakshatantra AI is a hackathon-winning workplace safety system built with IoT telemetry and computer vision on Microsoft Azure.',
       targetSection: 'work',
     };
   }
@@ -192,7 +192,7 @@ export function getFantaPortfolioResponse(rawQuery: string): FantaPortfolioReply
   ) {
     return {
       reply:
-        'Recently, Hasish won the Bronze Medal at Code Veda with Rakshatantra AI, placed Top 52 nationally at TBO VoyageHack 3.0 with TravelSphere, launched OpportunX on serverless AWS, and solved over fifty DSA problems.',
+        'Recently, Hasish reached five hackathon grand finals and won a hackathon, placed Top 52 nationally at TBO VoyageHack 3.0 with TravelSphere, launched OpportunX on serverless AWS, and solved over fifty DSA problems.',
       targetSection: 'about',
     };
   }
